@@ -1,0 +1,63 @@
+{
+    "engine": {
+        "name": "15L甲醇发电机组",
+        "rated_speed": 1500,
+        "rated_power": 300,
+        "inertia": 2.5,
+        "torque_time_constant": 0.15,
+        "dead_time": 0.05
+    },
+    "pid_areas": {
+        "area0": {
+            "description": "稳态区域 - 转速维持、减小稳态波动",
+            "Kp": 0.8,
+            "Ki": 0.3,
+            "Kd": 0.05,
+            "load_range": [0, 300],
+            "e_threshold": 15,
+            "ec_threshold": 5
+        },
+        "area1": {
+            "description": "过渡区域1 - 轻度负荷变化",
+            "Kp": 1.0,
+            "Ki": 0.4,
+            "Kd": 0.08,
+            "load_range": [0, 150],
+            "e_threshold": 30,
+            "ec_threshold": 15
+        },
+        "area2": {
+            "description": "过渡区域2 - 中度负荷变化",
+            "Kp": 1.2,
+            "Ki": 0.5,
+            "Kd": 0.10,
+            "load_range": [150, 250],
+            "e_threshold": 40,
+            "ec_threshold": 20
+        },
+        "area3": {
+            "description": "瞬态区域 - 突加/突卸负荷快速恢复",
+            "Kp": 1.5,
+            "Ki": 0.2,
+            "Kd": 0.15,
+            "load_range": [0, 300],
+            "e_threshold": 50,
+            "ec_threshold": 30
+        },
+        "area4": {
+            "description": "高负荷保护区域",
+            "Kp": 0.6,
+            "Ki": 0.15,
+            "Kd": 0.12,
+            "load_range": [250, 300],
+            "e_threshold": 20,
+            "ec_threshold": 10
+        }
+    },
+    "load_steps": [
+        {"time": 0, "load": 0},
+        {"time": 10, "load": 150},
+        {"time": 30, "load": 220},
+        {"time": 50, "load": 300}
+    ]
+}
